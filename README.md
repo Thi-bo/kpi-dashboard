@@ -253,52 +253,8 @@ REST_COUNTRIES_URL=https://restcountries.com/v3.1/all?fields=name,population,con
 L5_SWAGGER_CONST_HOST=http://localhost:8000
 ```
 
----
 
-## Axes d'amélioration possibles
 
-### Performance
-- **Cache Redis** : Remplacer le cache SQLite par Redis pour les données REST Countries
-- **Rate Limiting** : Throttling par utilisateur (ex: 60 req/min)
-- **HTTP Client Caching** : Implémenter une stratégie de cache HTTP (ETag, Last-Modified)
-
-### Sécurité
-- **Refresh Tokens** : Endpoint `POST /api/auth/refresh` pour renouveler le JWT
-- **Blacklist JWT** : Endpoint `POST /api/auth/logout` pour invalider les tokens
-- **2FA** : Double authentification pour l'admin
-- **CORS** : Restriction des origines autorisées en production
-
-### Fonctionnalités
-- **API Versioning** : Préfixe `/api/v1/` pour la gestion des versions
-- **Pagination** : Pour les futures listes de ressources
-- **Filtres par continent** : `GET /api/kpi?continent=Europe`
-- **Historique** : Archivage des snapshots KPI en base de données
-
-### Infrastructure
-- **Docker** : Containerisation avec Docker Compose
-- **CI/CD** : GitHub Actions pour les tests et déploiement
-- **MySQL/PostgreSQL** : Migration vers une base de données robuste en production
-- **Queue Workers** : Pré-calcul des KPI via des jobs asynchrones
-
-### Code
-- **Tests** : Couverture par tests unitaires (Services) et fonctionnels (API)
-- **CQRS** : Séparation lecture/écriture pour les futures fonctionnalités
-- **Events/Listeners** : Découplage avec les événements Laravel
-
----
-
-## Tests
-
-```bash
-# Lancer tous les tests
-php artisan test
-
-# Lancer un test spécifique
-php artisan test --filter=AuthTest
-
-# Avec couverture de code
-php artisan test --coverage
-```
 
 ---
 
@@ -320,7 +276,4 @@ php artisan migrate:fresh --seed
 
 ---
 
-**Version :** 1.0.0  
-**Framework :** Laravel 11.x  
-**PHP :** 8.2+  
-**Date :** Mars 2026
+
